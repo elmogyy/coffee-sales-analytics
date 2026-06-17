@@ -1,0 +1,316 @@
+
+<h2 class="sr-only">Coffee Sales Analytics Report — interactive dashboard covering revenue, trends, geography, and product performance</h2>
+
+<style>
+  .report { font-family: var(--font-sans); max-width: 680px; }
+  .cover { border-bottom: 0.5px solid var(--color-border-tertiary); padding-bottom: 2rem; margin-bottom: 2rem; }
+  .cover-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-secondary); margin: 0 0 6px; }
+  .cover-title { font-size: 26px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 6px; line-height: 1.25; }
+  .cover-sub { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+  .section { margin-bottom: 2.5rem; }
+  .section-title { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-secondary); margin: 0 0 1rem; border-bottom: 0.5px solid var(--color-border-tertiary); padding-bottom: 6px; }
+  .metric-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 12px; }
+  .metric-label { font-size: 11px; color: var(--color-text-secondary); margin: 0 0 4px; }
+  .metric-value { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin: 0; }
+  .metric-delta { font-size: 11px; color: var(--color-text-secondary); margin: 4px 0 0; }
+  .chart-wrap { position: relative; width: 100%; }
+  .chart-label { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 10px; }
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rec { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: flex-start; }
+  .rec-num { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); min-width: 20px; padding-top: 1px; }
+  .rec-body { font-size: 13px; color: var(--color-text-primary); line-height: 1.55; }
+  .rec-title { font-weight: 500; margin: 0 0 2px; }
+  .rec-desc { margin: 0; color: var(--color-text-secondary); font-size: 12px; }
+  .callout { border-left: 2px solid var(--color-border-secondary); padding: 10px 14px; margin-bottom: 1rem; font-size: 13px; color: var(--color-text-secondary); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 4px; margin-right: 4px; }
+  .badge-blue { background: #E6F1FB; color: #0C447C; }
+  .badge-amber { background: #FAEEDA; color: #854F0B; }
+  .badge-green { background: #EAF3DE; color: #3B6D11; }
+  .badge-coral { background: #FAECE7; color: #993C1D; }
+  @media (prefers-color-scheme: dark) {
+    .badge-blue { background: #0C447C; color: #B5D4F4; }
+    .badge-amber { background: #854F0B; color: #FAC775; }
+    .badge-green { background: #3B6D11; color: #C0DD97; }
+    .badge-coral { background: #993C1D; color: #F5C4B3; }
+  }
+  .country-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+  .country-name { min-width: 110px; color: var(--color-text-secondary); }
+  .country-track { flex: 1; background: var(--color-background-secondary); border-radius: 3px; height: 8px; overflow: hidden; }
+  .country-fill { height: 100%; border-radius: 3px; }
+  .country-val { min-width: 60px; text-align: right; color: var(--color-text-primary); font-variant-numeric: tabular-nums; font-size: 12px; }
+</style>
+
+<div class="report">
+
+  <div class="cover">
+    <p class="cover-label">Business Intelligence Report</p>
+    <p class="cover-title">Coffee Sales Analytics</p>
+    <p class="cover-sub">Period: 2019 – 2022 &nbsp;·&nbsp; 1,000 orders &nbsp;·&nbsp; 913 customers &nbsp;·&nbsp; 3 markets</p>
+  </div>
+
+  <!-- Executive Summary -->
+  <div class="section">
+    <p class="section-title">01 &nbsp;Executive Summary</p>
+    <div class="metric-row">
+      <div class="metric">
+        <p class="metric-label">Total revenue</p>
+        <p class="metric-value">$45.1K</p>
+        <p class="metric-delta">2019–2022</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Orders</p>
+        <p class="metric-value">1,000</p>
+        <p class="metric-delta">avg $45.13</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Customers</p>
+        <p class="metric-value">913</p>
+        <p class="metric-delta">unique buyers</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Top market</p>
+        <p class="metric-value">US</p>
+        <p class="metric-delta">79% of sales</p>
+      </div>
+    </div>
+    <div class="callout">
+      Key findings: Revenue peaked in 2021 then fell sharply in 2022. Excelsa leads product revenue. The US dominates geographically. Loyalty cardholders surprisingly spend slightly <em>less</em> per order than non-members.
+    </div>
+  </div>
+
+  <!-- Methodology -->
+  <div class="section">
+    <p class="section-title">02 &nbsp;Methodology</p>
+    <div style="font-size:13px; color: var(--color-text-secondary); line-height: 1.7;">
+      Data covering 1,000 order records was aggregated across four dimensions: time (year and calendar month), product (coffee type), and geography (country). Revenue distributions were examined using descriptive statistics (mean $45.13, median $29.79, std $42.22), revealing a right-skewed distribution — a small number of high-value orders pull the mean above the median. No missing values were noted in the provided aggregated dataset.
+    </div>
+  </div>
+
+  <!-- Revenue over time -->
+  <div class="section">
+    <p class="section-title">03 &nbsp;Findings — Annual trend</p>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#3266ad;"></span>Annual revenue</span>
+    </div>
+    <div class="chart-wrap" style="height: 220px;">
+      <canvas id="yearChart" role="img" aria-label="Bar chart of annual revenue. 2019: $12.2K, 2020: $12.1K, 2021: $13.8K, 2022: $7.1K">Annual revenue: 2019 $12.2K, 2020 $12.1K, 2021 $13.8K, 2022 $7.1K</canvas>
+    </div>
+    <div class="callout" style="margin-top: 12px;">2022 revenue dropped 49% from the 2021 peak — the most significant single-year decline in the dataset.</div>
+  </div>
+
+  <!-- Monthly seasonality -->
+  <div class="section">
+    <p class="section-title">03 &nbsp;Findings — Monthly seasonality</p>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#5DCAA5;"></span>Monthly revenue</span>
+    </div>
+    <div class="chart-wrap" style="height: 200px;">
+      <canvas id="monthChart" role="img" aria-label="Line chart of revenue by month. Peaks in March and June, trough in August.">Monthly revenue shows peaks in March ($4.8K), June ($4.8K), and a sharp trough in August ($2.3K).</canvas>
+    </div>
+    <div class="callout" style="margin-top: 12px;">June ($4,843) and March ($4,796) are the strongest months. August is the weakest at $2,327 — a 50% drop from peak.</div>
+  </div>
+
+  <!-- Product + Country side by side -->
+  <div class="section">
+    <p class="section-title">03 &nbsp;Findings — Product & Geography</p>
+    <div class="two-col">
+      <div>
+        <p class="chart-label">Revenue by coffee type</p>
+        <div class="legend">
+          <span><span class="legend-dot" style="background:#3266ad;"></span>Excelsa</span>
+          <span><span class="legend-dot" style="background:#5DCAA5;"></span>Liberica</span>
+          <span><span class="legend-dot" style="background:#EF9F27;"></span>Arabica</span>
+          <span><span class="legend-dot" style="background:#D85A30;"></span>Robusta</span>
+        </div>
+        <div class="chart-wrap" style="height: 180px;">
+          <canvas id="coffeeChart" role="img" aria-label="Donut chart of coffee type revenue. Excelsa 27%, Liberica 27%, Arabica 26%, Robusta 20%.">Excelsa 27%, Liberica 27%, Arabica 26%, Robusta 20%.</canvas>
+        </div>
+      </div>
+      <div>
+        <p class="chart-label">Revenue by country</p>
+        <div class="country-bar">
+          <span class="country-name">United States</span>
+          <div class="country-track"><div class="country-fill" style="width:100%; background:#3266ad;"></div></div>
+          <span class="country-val">$35,639</span>
+        </div>
+        <div class="country-bar">
+          <span class="country-name">Ireland</span>
+          <div class="country-track"><div class="country-fill" style="width:18.8%; background:#5DCAA5;"></div></div>
+          <span class="country-val">$6,697</span>
+        </div>
+        <div class="country-bar">
+          <span class="country-name">United Kingdom</span>
+          <div class="country-track"><div class="country-fill" style="width:7.9%; background:#EF9F27;"></div></div>
+          <span class="country-val">$2,799</span>
+        </div>
+        <div class="callout" style="margin-top: 14px;">The US generates 79% of all revenue. Ireland and UK together account for just 21%.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loyalty card -->
+  <div class="section">
+    <p class="section-title">03 &nbsp;Findings — Loyalty card effect</p>
+    <div class="two-col" style="margin-bottom: 10px;">
+      <div class="metric">
+        <p class="metric-label">Avg order — no card</p>
+        <p class="metric-value">$46.48</p>
+        <p class="metric-delta"><span class="badge badge-green">Higher</span></p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Avg order — loyalty card</p>
+        <p class="metric-value">$43.67</p>
+        <p class="metric-delta"><span class="badge badge-amber">Lower</span></p>
+      </div>
+    </div>
+    <div class="callout">Non-loyalty customers spend ~6% more per order on average — the loyalty programme may be attracting deal-seekers rather than high-value buyers.</div>
+  </div>
+
+  <!-- Top performers -->
+  <div class="section">
+    <p class="section-title">03 &nbsp;Findings — Top performers</p>
+    <div class="two-col">
+      <div class="metric">
+        <p class="metric-label">Top customer</p>
+        <p class="metric-value" style="font-size:16px;">Allis Wilmore</p>
+        <p class="metric-delta">$317.07 lifetime value</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Best sales day</p>
+        <p class="metric-value" style="font-size:16px;">Sunday</p>
+        <p class="metric-delta">$51.12 avg order</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recommendations -->
+  <div class="section">
+    <p class="section-title">04 &nbsp;Recommendations</p>
+    <div class="rec">
+      <span class="rec-num">01</span>
+      <div class="rec-body">
+        <p class="rec-title">Investigate the 2022 revenue drop urgently</p>
+        <p class="rec-desc">A 49% single-year decline is a critical signal. Identify whether it stems from supply, pricing, market exit, or demand loss before planning 2025 targets.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <span class="rec-num">02</span>
+      <div class="rec-body">
+        <p class="rec-title">Revamp the loyalty programme</p>
+        <p class="rec-desc">Cardholders spend less per order. Redesign incentives around basket size rather than visit frequency — e.g., tiered rewards above $60 per order.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <span class="rec-num">03</span>
+      <div class="rec-body">
+        <p class="rec-title">Run campaigns in August and Q4</p>
+        <p class="rec-desc">August is the weakest month ($2.3K vs $4.8K peak). Targeted promotions or limited seasonal blends could lift the trough by 20–30%.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <span class="rec-num">04</span>
+      <div class="rec-body">
+        <p class="rec-title">Expand into Ireland and UK more aggressively</p>
+        <p class="rec-desc">Both markets together are only 21% of revenue despite being full markets. Investigate pricing, local preferences, and marketing spend in those regions.</p>
+      </div>
+    </div>
+    <div class="rec">
+      <span class="rec-num">05</span>
+      <div class="rec-body">
+        <p class="rec-title">Build a VIP tier around top customers</p>
+        <p class="rec-desc">A small group drives outsized lifetime value. A personalised VIP programme for the top 5% of customers by spend could protect and grow this cohort.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conclusion -->
+  <div class="section">
+    <p class="section-title">05 &nbsp;Conclusion</p>
+    <div style="font-size:13px; color: var(--color-text-secondary); line-height: 1.7;">
+      The business shows a solid foundation with $45K in revenue across 1,000 orders and a geographically diverse (if US-concentrated) customer base. The 2021 performance peak and subsequent 2022 drop are the most pressing area requiring explanation. Product performance is evenly spread across coffee types, which is a positive sign of portfolio health. Addressing the loyalty programme's perverse incentive structure, smoothing seasonal troughs, and deepening penetration in Ireland and the UK represent the clearest near-term growth opportunities.
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const gridCol = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)';
+const textCol = isDark ? '#aaa' : '#888';
+
+Chart.defaults.font.family = 'var(--font-sans)';
+Chart.defaults.color = textCol;
+
+new Chart(document.getElementById('yearChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2019', '2020', '2021', '2022'],
+    datasets: [{
+      label: 'Revenue',
+      data: [12187.165, 12117.545, 13766.110, 7063.435],
+      backgroundColor: ['#3266ad','#3266ad','#3266ad','#E24B4A'],
+      borderRadius: 4,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => '$' + ctx.parsed.y.toLocaleString(undefined,{maximumFractionDigits:0}) } } },
+    scales: {
+      x: { grid: { display: false }, border: { display: false } },
+      y: { grid: { color: gridCol }, border: { display: false }, ticks: { callback: v => '$' + (v/1000).toFixed(0) + 'K' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('monthChart'), {
+  type: 'line',
+  data: {
+    labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    datasets: [{
+      label: 'Revenue',
+      data: [3503.035,4138.205,4795.775,4224.595,3247.980,4843.040,3982.915,2326.900,3633.645,3800.075,3548.430,3089.660],
+      borderColor: '#1D9E75',
+      backgroundColor: 'rgba(29,158,117,0.08)',
+      fill: true,
+      tension: 0.4,
+      pointBackgroundColor: '#1D9E75',
+      pointRadius: 3
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => '$' + ctx.parsed.y.toLocaleString(undefined,{maximumFractionDigits:0}) } } },
+    scales: {
+      x: { grid: { display: false }, border: { display: false } },
+      y: { grid: { color: gridCol }, border: { display: false }, ticks: { callback: v => '$' + (v/1000).toFixed(1) + 'K' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('coffeeChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Excelsa','Liberica','Arabica','Robusta'],
+    datasets: [{
+      data: [12306.440, 12054.075, 11768.495, 9005.245],
+      backgroundColor: ['#3266ad','#5DCAA5','#EF9F27','#D85A30'],
+      borderWidth: 0,
+      hoverOffset: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ctx.label + ': $' + ctx.parsed.toLocaleString(undefined,{maximumFractionDigits:0}) } }
+    },
+    cutout: '60%'
+  }
+});
+</script>
